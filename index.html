@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Martina Schmidt | Unreal Engine Developer</title>
+<meta name="description" content="Portfolio of Martina Schmidt, Unreal Engine developer focused on gameplay systems, UMG interfaces and real-time interactive tools.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#09090b; --surface:#131217; --surface-2:#1b1923; --line:#2a2733;
+  --text:#e9e7f0; --muted:#8f8b9f; --violet:#7c5cf0; --violet-deep:#3b1f8f;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"Hanken Grotesk","Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--body);font-size:1.0625rem;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--violet);outline-offset:3px}
+.layout{display:grid;grid-template-columns:300px minmax(0,1fr);max-width:1280px;margin:0 auto}
+.side{position:sticky;top:0;align-self:start;height:100vh;padding:56px 40px;display:flex;flex-direction:column;justify-content:space-between;border-right:1px solid var(--line)}
+.side h1{font-family:var(--display);font-weight:700;font-size:2.6rem;line-height:1.02;letter-spacing:-.03em}
+.side .role{color:var(--muted);margin-top:14px;font-size:1rem}
+.side nav{display:flex;flex-direction:column;gap:10px;margin-top:44px}
+.side nav a{text-decoration:none;color:var(--muted);transition:color .2s}
+.side nav a:hover{color:var(--text)}
+.side .links{display:flex;flex-direction:column;gap:6px;font-size:.95rem}
+.side .links a{color:var(--muted);text-decoration:none}
+.side .links a:hover{color:var(--text)}
+main{padding:56px 56px 96px}
+.intro{max-width:640px;padding-bottom:72px;border-bottom:1px solid var(--line)}
+.intro p{font-family:var(--display);font-size:clamp(1.5rem,2.6vw,2.1rem);line-height:1.3;letter-spacing:-.02em;font-weight:500}
+.intro p span{color:var(--muted)}
+.project{padding:72px 0;border-bottom:1px solid var(--line)}
+.project h2{font-family:var(--display);font-size:2rem;letter-spacing:-.025em;font-weight:700;line-height:1.15}
+.meta{color:var(--muted);margin-top:6px;font-size:.98rem}
+.desc{max-width:62ch;margin-top:20px}
+.desc + .desc{margin-top:12px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;list-style:none}
+.tags li{font-size:.88rem;color:#c9bff5;background:rgba(124,92,240,.12);border:1px solid rgba(124,92,240,.28);padding:3px 12px;border-radius:999px}
+.viewer{margin-top:32px}
+.project.compact{padding:48px 0}
+.project.compact h2{font-size:1.25rem}
+.project.compact .viewer{max-width:640px;margin-top:24px}
+.project.compact .desc{font-size:.98rem;color:#c2bfce}
+.stage{aspect-ratio:16/9;background:var(--surface);border:1px solid var(--line);border-radius:6px;overflow:hidden;display:grid;place-items:center}
+.stage img,.stage video,.stage iframe{width:100%;height:100%;object-fit:contain;border:0;background:#000}
+.stage img{cursor:zoom-in}
+.ph{padding:24px;text-align:center;color:var(--muted);font-size:.95rem;background:linear-gradient(135deg,var(--surface),var(--violet-deep) 220%);width:100%;height:100%;display:grid;place-content:center;gap:6px}
+.ph code{color:#c9bff5;font-size:.9rem}
+.caption{color:var(--muted);font-size:.92rem;margin-top:10px;min-height:1.6em}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin-top:14px}
+.thumb{aspect-ratio:16/10;border:1px solid var(--line);background:var(--surface);border-radius:4px;overflow:hidden;cursor:pointer;padding:0;color:var(--muted);font:inherit;font-size:.85rem;display:grid;place-items:center;transition:border-color .2s}
+.thumb:hover{border-color:#4a4560}
+.thumb[aria-current="true"]{border-color:var(--violet);box-shadow:0 0 0 1px var(--violet)}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.thumb.vid{background:linear-gradient(135deg,var(--surface-2),var(--violet-deep))}
+.about{padding:72px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.about h2{font-family:var(--display);font-size:1.4rem;letter-spacing:-.02em;margin-bottom:14px}
+.about p,.about li{color:#c2bfce}
+.about ul{list-style:none;display:grid;gap:6px}
+.about li b{color:var(--text);font-weight:600}
+#contact{padding-top:72px}
+#contact h2{font-family:var(--display);font-size:1.4rem;letter-spacing:-.02em;margin-bottom:12px}
+#contact a{color:#c9bff5}
+.lightbox{position:fixed;inset:0;background:rgba(5,5,8,.94);display:none;place-items:center;padding:32px;z-index:10;cursor:zoom-out}
+.lightbox.open{display:grid}
+.lightbox img{max-width:100%;max-height:100%;border-radius:4px}
+@media (max-width:900px){
+  .layout{grid-template-columns:1fr}
+  .side{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:32px 24px;gap:24px}
+  .side nav{flex-direction:row;flex-wrap:wrap;gap:18px;margin-top:24px}
+  main{padding:32px 24px 72px}
+  .about{grid-template-columns:1fr;gap:36px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="layout">
+  <header class="side">
+    <div>
+      <h1>Martina Schmidt</h1>
+      <p class="role">Unreal Engine developer<br>Gameplay, UI and interactive systems</p>
+      <nav aria-label="Sections">
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+    <div class="links">
+      <!-- EDIT: replace the links below with your own -->
+      <a href="mailto:martischmidt2003@gmail.com">martischmidt2003@gmail.com</a>
+      <a href="https://www.linkedin.com/in/martinaedithschmidt/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/martinaschmidt10" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro">
+      <p>I build gameplay systems and interfaces in Unreal Engine 5, from Blueprints to UMG. <span>Below is work from a professional MMO and from university projects in Unreal and Unity.</span></p>
+    </section>
+
+    <section id="work" aria-label="Work"></section>
+
+    <section class="about" id="about">
+      <div>
+        <h2>About</h2>
+        <p>4th-year student of Video Game Development at UADE, based in Buenos Aires. I like turning design requirements into systems that are clear to use and reliable to run, and I work comfortably with designers, artists and other developers.</p>
+      </div>
+      <div>
+        <h2>Tools</h2>
+        <ul>
+          <li><b>Unreal Engine 5:</b> Blueprints, UMG, HUDs, interactive systems</li>
+          <li><b>Unity:</b> 2D and 3D gameplay and UI in C#</li>
+          <li><b>Code:</b> C#, C++, object-oriented design, debugging</li>
+          <li><b>Other:</b> Blender, Adobe Illustrator, Git, Trello</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <p>Write to <a href="mailto:martischmidt2003@gmail.com">martischmidt2003@gmail.com</a> or find me on <a href="https://www.linkedin.com/in/martinaedithschmidt/" target="_blank" rel="noopener">LinkedIn</a>.</p>
+    </section>
+  </main>
+</div>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-label="Image preview"><img alt=""></div>
+
+<script>
+/* =====================================================================
+   HOW TO EDIT
+   1. Put your files in an "assets" folder next to this index.html.
+   2. Change the projects below: title, text and the media list.
+   Media types:
+     { type:"image",   src:"assets/hud.png",       caption:"..." }
+     { type:"video",   src:"assets/combat.mp4",    caption:"..." }   (mp4 / webm, keep under 100 MB)
+     { type:"youtube", id:"VIDEO_ID",              caption:"..." }   (the part after v= in the URL)
+   ===================================================================== */
+const projects = [
+  {
+    title: "Secret Forest",
+    meta: "Zelcar Games LLC · Unreal Engine Developer · Dec 2024 to Aug 2025 · MMO, Unreal Engine 5",
+    text: [
+      "Gameplay programmer on an MMO built in Unreal Engine 5. I started on gameplay and combat systems, implementing abilities and behaviors in Blueprints together with the Combat Design team.",
+      "In the final months I focused on interface implementation with UMG: HUDs, panels and the gameplay logic behind them. I also built profession systems and mini-games."
+    ],
+    tags: ["Unreal Engine 5", "Blueprints", "UMG", "HUD", "Combat abilities", "Mini-games"],
+    media: [
+      { type: "video", src: "Assets/Trailer%20SF.mp4", caption: "Secret Forest trailer" },
+      { type: "image", src: "Assets/SF_1.png", caption: "Secret Forest HUD" },
+      { type: "image", src: "Assets/SF_2.png", caption: "Interface panel built with UMG" },
+      { type: "image", src: "Assets/SF_3.png", caption: "Skill tree" },
+      { type: "image", src: "Assets/SF_4.png", caption: "Precision mini-game" }
+    ]
+  },
+  {
+    title: "Why Is My Tomato Running?",
+    meta: "My most recent project \u00b7 3D incremental game \u00b7 Unity",
+    text: [
+      "A 3D incremental game with dark humor and quirky characters, set in a mysterious forest. You chase and capture living fruits and vegetables to feed a strange, hungry cauldron, earn money and unlock upgrades on the way to the Golden Apple."
+    ],
+    tags: ["Unity", "C#", "3D", "Incremental game", "Progression and upgrades"],
+    media: [
+      { type: "video", src: "Assets/Trailer%20WIMTR.mp4", caption: "Why Is My Tomato Running? trailer" },
+      { type: "image", src: "Assets/Portada%20WIMTR.png", caption: "Cover art" }
+    ]
+  },
+  {
+    title: "Katana no Neko",
+    meta: "University team project \u00b7 2D game \u00b7 Unity, C# \u00b7 Touchscreen",
+    text: [
+      "A 2D game that mixes exploration, fast combat and town restoration. The player is Raikou, a samurai kitten and exiled god who wants to make up for his mistakes by bringing a ruined village back to life.",
+      "To do it, you cross hostile biomes, defeat enemies and collect key materials. Each resource rebuilds buildings, revives the surrounding nature and unlocks new support features. The warm, colorful look and the touch controls keep the action accessible while you watch the community grow back."
+    ],
+    tags: ["Unity", "C#", "2D", "Touchscreen controls", "Exploration", "Combat"],
+    media: [
+      { type: "video", src: "Assets/Video%20Katana%20no%20neko.mp4", caption: "Katana no Neko gameplay" },
+      { type: "image", src: "Assets/Portada%20knk.png", caption: "Cover art" }
+    ]
+  },
+  {
+    title: "Pantheon Fall",
+    meta: "University project \u00b7 3D game \u00b7 Unreal Engine 5",
+    compact: true,
+    text: [
+      "A 3D game built in Blueprints where I worked on gameplay interactions and an objective-tracking system. The project was later discontinued."
+    ],
+    tags: ["Unreal Engine 5", "Blueprints"],
+    media: [
+      { type: "video", src: "Assets/Video%20Pantheon%20Fall.mp4", caption: "Pantheon Fall gameplay" }
+    ]
+  }
+];
+
+const work = document.getElementById("work");
+const lightbox = document.getElementById("lightbox");
+const lbImg = lightbox.querySelector("img");
+lightbox.addEventListener("click", () => lightbox.classList.remove("open"));
+document.addEventListener("keydown", e => { if (e.key === "Escape") lightbox.classList.remove("open"); });
+
+function placeholder(label) {
+  const d = document.createElement("div");
+  d.className = "ph";
+  d.innerHTML = "<span>Media not found</span><code></code>";
+  d.querySelector("code").textContent = label;
+  return d;
+}
+
+function renderStage(stage, caption, m) {
+  stage.replaceChildren();
+  caption.textContent = m.caption || "";
+  if (m.type === "image") {
+    const img = document.createElement("img");
+    img.alt = m.caption || "";
+    img.src = m.src;
+    img.onerror = () => stage.replaceChildren(placeholder(m.src));
+    img.onclick = () => { lbImg.src = m.src; lbImg.alt = img.alt; lightbox.classList.add("open"); };
+    stage.append(img);
+  } else if (m.type === "video") {
+    const v = document.createElement("video");
+    v.controls = true; v.preload = "metadata"; v.playsInline = true;
+    v.src = m.src;
+    v.onerror = () => stage.replaceChildren(placeholder(m.src));
+    stage.append(v);
+  } else if (m.type === "youtube") {
+    if (!m.id || m.id === "VIDEO_ID") { stage.append(placeholder("YouTube video ID")); return; }
+    const f = document.createElement("iframe");
+    f.src = "https://www.youtube.com/embed/" + encodeURIComponent(m.id);
+    f.title = m.caption || "Video";
+    f.allowFullscreen = true;
+    f.loading = "lazy";
+    stage.append(f);
+  }
+}
+
+projects.forEach(p => {
+  const art = document.createElement("article");
+  art.className = "project";
+  const h = document.createElement("h2"); h.textContent = p.title;
+  const meta = document.createElement("p"); meta.className = "meta"; meta.textContent = p.meta;
+  art.append(h, meta);
+  p.text.forEach(t => { const d = document.createElement("p"); d.className = "desc"; d.textContent = t; art.append(d); });
+  const ul = document.createElement("ul"); ul.className = "tags";
+  p.tags.forEach(t => { const li = document.createElement("li"); li.textContent = t; ul.append(li); });
+  art.append(ul);
+  if (p.compact) art.classList.add("compact");
+
+  const viewer = document.createElement("div"); viewer.className = "viewer";
+  const stage = document.createElement("div"); stage.className = "stage";
+  const caption = document.createElement("p"); caption.className = "caption";
+  const thumbs = document.createElement("div"); thumbs.className = "thumbs";
+
+  p.media.forEach((m, i) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "thumb" + (m.type === "image" ? "" : " vid");
+    b.setAttribute("aria-label", m.caption || ("Media " + (i + 1)));
+    if (m.type === "image") {
+      const im = document.createElement("img"); im.src = m.src; im.alt = ""; im.loading = "lazy";
+      im.onerror = () => { im.remove(); b.textContent = "Image"; };
+      b.append(im);
+    } else {
+      b.textContent = "Video";
+    }
+    b.onclick = () => {
+      thumbs.querySelectorAll(".thumb").forEach(t => t.removeAttribute("aria-current"));
+      b.setAttribute("aria-current", "true");
+      renderStage(stage, caption, m);
+    };
+    thumbs.append(b);
+  });
+
+  viewer.append(stage, caption, thumbs);
+  art.append(viewer);
+  work.append(art);
+  if (p.media.length) thumbs.firstChild.click();
+});
+</script>
+</body>
+</html>
